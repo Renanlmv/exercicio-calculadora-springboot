@@ -18,50 +18,25 @@ public class CalculadoraController {
     }
 
     @PostMapping("/calcular")
-    public String calcular(@RequestParam double valor1,
-                           @RequestParam double valor2,
+    public String calcular(@RequestParam String valor1,
+                           @RequestParam String valor2,
                            @RequestParam String operacao,
                            Model model)
     {
-        BigDecimal resultado = service.calcular(valor1, valor2, operacao);
+        BigDecimal resultado = null;
+        String erro = "";
 
-        if (Objects.equals(operacao, "soma")) {
-            double soma = valor1 + valor2;
-            model.addAttribute("resultado", soma);
-
-        } else if (Objects.equals(operacao, "subtracao")){
-            double subtracao = valor1 - valor2;
-            model.addAttribute("resultado", subtracao);
-
-        } else if (Objects.equals(operacao, "multiplicacao")) {
-            double multiplicacao = valor1 * valor2;
-            model.addAttribute("resultado", multiplicacao);
-
-        } else {
-            double divisao = valor1 / valor2;
-            model.addAttribute("resultado", divisao);
+        try {
+            resultado = service.calcular(valor1, valor2, operacao);
+        } catch (Exception e) {
+            erro = e.getMessage();
         }
+
+        model.addAttribute("resultado", resultado);
+        model.addAttribute("erro", erro);
+        model.addAttribute("valor1", valor1);
+        model.addAttribute("valor2", valor2);
+        model.addAttribute("operacao", operacao);
         return "index";
     }
-
-//    @PostMapping("/resposta")
-//    public String subtrair(@RequestParam double a, @RequestParam double b, Model model) {
-//        double subtracao = a - b;
-//        model.addAttribute("resultadoSubtracao", subtracao);
-//        return "index";
-//    }
-
-//    @PostMapping("/resposta")
-//    public String multiplicar(@RequestParam double a, @RequestParam double b, Model model) {
-//        double multiplicacao = a * b;
-//        model.addAttribute("resultadoMultiplicacao", multiplicacao);
-//        return "index";
-//    }
-//
-//    @PostMapping("/resposta")
-//    public String dividir(@RequestParam double a, @RequestParam double b, Model model) {
-//        double divisao = a / b;
-//        model.addAttribute("resultadoDivisao", divisao);
-//        return "index";
-//    }
 }
